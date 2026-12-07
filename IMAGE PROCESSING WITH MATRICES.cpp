@@ -170,18 +170,33 @@ Image convertToGrayscale(const Image& input) {
  *    - To position (y, width - 1 - x) in the output
  * 3. Return the flipped image
  */
+
 Image flipHorizontal(const Image& input) {
     int height = input.getHeight();
     int width = input.getWidth();
     int channels = input.getChannels();
+
+    // Create a new image with the same dimensions and channels
     Image output(width, height, channels);
 
-    // TODO: Implement this function
-    // For each pixel and each channel:
-    //   output(y, width-1-x, c) = input(y, x, c)
+    // Loop through every row
+    for (int y = 0; y < height; y++) {
+
+        // Loop through every column
+        for (int x = 0; x < width; x++) {
+
+            // Loop through every color channel (R, G, B)
+            for (int c = 0; c < channels; c++) {
+
+                // Copy the pixel to its mirrored horizontal position
+                output(y, width - 1 - x, c) = input(y, x, c);
+            }
+        }
+    }
 
     return output;
 }
+
 
 /**
  * Flips image vertically (top to bottom)
