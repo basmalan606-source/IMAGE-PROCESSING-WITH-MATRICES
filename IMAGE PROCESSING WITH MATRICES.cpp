@@ -261,8 +261,8 @@ Image adjustBrightness(const Image& input, int value) {
 
     return output;
 }
- * Adjusts image contrast
- *
+ /**
+ *Adjusts image contrast
  * Steps:
  * 1. Create a new image with the same dimensions as the input
  * 2. For each pixel and each color channel:
@@ -280,9 +280,15 @@ Image adjustContrast(const Image& input, float factor) {
 
     // TODO: Implement this function
     // For each pixel and each channel:
-    //   new_value = factor * (input(y, x, c) - 128) + 128
-    //   output(y, x, c) = max(0, min(255, new_value))
+    for (int y = 0;y < height;y++) {
+        for (int x = 0;x < width;x++) {
+            for (int c = 0;c < channels;c++) {
+                int new_value =(int)(factor * (input(y, x, c) - 128) + 128);
+                output(y, x, c) = max(0, min(255, new_value));
 
+            }
+        }
+    }
     return output;
 }
 
