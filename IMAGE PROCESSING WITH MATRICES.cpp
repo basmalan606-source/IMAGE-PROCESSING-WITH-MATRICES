@@ -151,12 +151,6 @@ Image convertToGrayscale(const Image& input) {
     int width = input.getWidth();
     Image output(width, height, 1); // Single channel for grayscale
 
-    // TODO: Implement this function
-    // For each pixel:
-    //   Get R, G, B values from input image
-    //   Calculate gray = 0.299*R + 0.587*G + 0.114*B
-    //   Set output(y, x, 0) = gray
-
     for (int y = 0; y < height; y++) {
         for (int x = 0; x < width; x++) {
             int R = input(y, x, 0);
@@ -278,8 +272,6 @@ Image adjustContrast(const Image& input, float factor) {
     int channels = input.getChannels();
     Image output(width, height, channels);
 
-    // TODO: Implement this function
-    // For each pixel and each channel:
     for (int y = 0;y < height;y++) {
         for (int x = 0;x < width;x++) {
             for (int c = 0;c < channels;c++) {
@@ -460,6 +452,5 @@ int main() {
     cout << "\nAll operations completed successfully!\n";
     cout << "Check the generated PPM files to see the results.\n";
     cout << "Use an image viewer that supports PPM format or convert them to PNG/JPG.\n";
-
     return 0;
 }

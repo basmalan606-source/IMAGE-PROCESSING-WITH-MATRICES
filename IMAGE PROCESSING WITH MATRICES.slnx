@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="IMAGE PROCESSING WITH MATRICES.vcxproj" />
+  <Project Path="IMAGE PROCESSING WITH MATRICES.vcxproj" Id="760bfe83-be5e-456d-a5b7-05f3c68300a5" />
 </Solution>
